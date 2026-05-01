@@ -190,7 +190,6 @@
             
             qrImage.src = apiUrl;
 
-            // Коли картинка завантажиться, показуємо блок і оновлюємо посилання для завантаження
             qrImage.onload = function() {
                 qrBox.style.display = 'flex';
                 downloadBtn.href = apiUrl;
