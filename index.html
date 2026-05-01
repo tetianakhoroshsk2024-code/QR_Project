@@ -1,209 +1,208 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QR Generator Pro + Colors</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <style>
-      :root {
-        --primary: #6366f1;
-        --bg: #f1f5f9;
-        --card-bg: #ffffff;
-        --text: #1e293b;
-      }
-
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: "Inter", sans-serif;
-      }
-
-      body {
-        background-color: var(--bg);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100vh;
-        padding: 20px;
-      }
-
-      .container {
-        background: var(--card-bg);
-        padding: 2rem;
-        border-radius: 24px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
-        width: 100%;
-        max-width: 420px;
-        text-align: center;
-      }
-
-      h1 {
-        margin-bottom: 1.5rem;
-        color: var(--text);
-        font-size: 1.5rem;
-      }
-
-      .input-group {
-        margin-bottom: 1rem;
-        text-align: left;
-      }
-
-      label {
-        display: block;
-        margin-bottom: 5px;
-        font-size: 0.8rem;
-        color: #64748b;
-        font-weight: 600;
-      }
-
-      input[type="text"] {
-        width: 100%;
-        padding: 12px;
-        border: 2px solid #e2e8f0;
-        border-radius: 12px;
-        font-size: 1rem;
-        outline: none;
-      }
-
-      .color-settings {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 15px;
-        margin-bottom: 1.5rem;
-      }
-
-      .color-input {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        background: #f8fafc;
-        padding: 8px;
-        border-radius: 10px;
-        border: 1px solid #e2e8f0;
-      }
-
-      input[type="color"] {
-        border: none;
-        width: 30px;
-        height: 30px;
-        cursor: pointer;
-        background: none;
-      }
-
-      button {
-        width: 100%;
-        background-color: var(--primary);
-        color: white;
-        border: none;
-        padding: 14px;
-        border-radius: 12px;
-        font-size: 1rem;
-        font-weight: 600;
-        cursor: pointer;
-        transition: 0.2s;
-      }
-
-      button:hover {
-        opacity: 0.9;
-        transform: translateY(-1px);
-      }
-
-      #qr-box {
-        margin-top: 2rem;
-        display: none;
-        animation: fadeIn 0.4s ease;
-      }
-
-      #qr-image {
-        max-width: 200px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
+        :root {
+            --primary: #6366f1;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
         }
-        to {
-          opacity: 1;
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
         }
-      }
+
+        .container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        h1 { margin-bottom: 1.5rem; color: var(--text); font-size: 1.5rem; }
+
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        
+        label { display: block; margin-bottom: 5px; font-size: 0.8rem; color: #64748b; font-weight: 600; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus { border-color: var(--primary); }
+
+        .color-settings {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .color-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        input[type="color"] {
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            background: none;
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        #qr-box {
+            margin-top: 2rem;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        #qr-image {
+            max-width: 200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+            background: white;
+            padding: 5px;
+        }
+
+        .download-link {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .download-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     </style>
-  </head>
-  <body>
+</head>
+<body>
+
     <div class="container">
-      <h1>QR Generator</h1>
-
-      <div class="input-group">
-        <label>Посилання або текст</label>
-        <input
-          type="text"
-          id="qr-input"
-          placeholder="https://..."
-          autocomplete="off"
-        />
-      </div>
-
-      <div class="color-settings">
+        <h1>QR Generator</h1>
+        
         <div class="input-group">
-          <label>Колір коду</label>
-          <div class="color-input">
-            <input type="color" id="fg-color" value="#000000" />
-            <span id="fg-hex" style="font-size: 0.7rem">#000000</span>
-          </div>
+            <label>Посилання або текст</label>
+            <input type="text" id="qr-input" placeholder="https://..." autocomplete="off">
         </div>
-        <div class="input-group">
-          <label>Колір фону</label>
-          <div class="color-input">
-            <input type="color" id="bg-color" value="#ffffff" />
-            <span id="bg-hex" style="font-size: 0.7rem">#ffffff</span>
-          </div>
+
+        <div class="color-settings">
+            <div class="input-group">
+                <label>Колір коду</label>
+                <div class="color-input">
+                    <input type="color" id="fg-color" value="#000000">
+                    <span id="fg-hex" style="font-size: 0.7rem;">#000000</span>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Колір фону</label>
+                <div class="color-input">
+                    <input type="color" id="bg-color" value="#ffffff">
+                    <span id="bg-hex" style="font-size: 0.7rem;">#FFFFFF</span>
+                </div>
+            </div>
         </div>
-      </div>
+        
+        <button onclick="generateQR()">Згенерувати</button>
 
-      <button onclick="generateQR()">Згенерувати</button>
-
-      <div id="qr-box">
-        <img src="" id="qr-image" alt="QR Code" />
-      </div>
+        <div id="qr-box">
+            <img src="" id="qr-image" alt="QR Code">
+            <a href="#" id="download-btn" class="download-link" target="_blank" download="qrcode.png">Завантажити зображення</a>
+        </div>
     </div>
 
     <script>
-      // Синхронізація тексту під палітрою
-      document.querySelectorAll('input[type="color"]').forEach((input) => {
-        input.addEventListener("input", (e) => {
-          document.getElementById(e.target.id + "-hex").innerText =
-            e.target.value.toUpperCase();
+        // Синхронізація тексту під палітрою
+        document.querySelectorAll('input[type="color"]').forEach(input => {
+            input.addEventListener('input', (e) => {
+                document.getElementById(e.target.id + '-hex').innerText = e.target.value.toUpperCase();
+            });
         });
-      });
 
-      function generateQR() {
-        const input = document.getElementById("qr-input").value;
-        const fgColor = document
-          .getElementById("fg-color")
-          .value.replace("#", "");
-        const bgColor = document
-          .getElementById("bg-color")
-          .value.replace("#", "");
-        const qrBox = document.getElementById("qr-box");
-        const qrImage = document.getElementById("qr-image");
+        function generateQR() {
+            const input = document.getElementById('qr-input').value;
+            const fgColor = document.getElementById('fg-color').value.replace('#', '');
+            const bgColor = document.getElementById('bg-color').value.replace('#', '');
+            const qrBox = document.getElementById('qr-box');
+            const qrImage = document.getElementById('qr-image');
+            const downloadBtn = document.getElementById('download-btn');
 
-        if (!input.trim()) {
-          alert("Будь ласка, введіть дані");
-          return;
+            if (!input.trim()) {
+                alert("Будь ласка, введіть дані");
+                return;
+            }
+
+            // Формуємо URL
+            const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(input)}&color=${fgColor}&bgcolor=${bgColor}`;
+            
+            qrImage.src = apiUrl;
+
+            // Коли картинка завантажиться, показуємо блок і оновлюємо посилання для завантаження
+            qrImage.onload = function() {
+                qrBox.style.display = 'flex';
+                downloadBtn.href = apiUrl;
+            };
         }
 
-        // Формуємо URL з параметрами кольору (color та bgcolor)
-        const apiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(input)}&color=${fgColor}&bgcolor=${bgColor}`;
-
-        qrImage.src = apiUrl;
-        qrBox.style.display = "block";
-      }
+        // Генерація при натисканні Enter
+        document.getElementById('qr-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                generateQR();
+            }
+        });
     </script>
-  </body>
+</body>
 </html>
